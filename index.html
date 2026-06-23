@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CT AI Fellows · Live Training Decks</title>
+  <meta name="description" content="Colorado Thrives AI Fellows — the Week 2 live-training presentation decks, all in one place.">
+  <meta name="theme-color" content="#0E5A86">
+
+  <!-- Social / link-preview metadata so the URL shared with students looks intentional -->
+  <meta property="og:title" content="CT AI Fellows · Live Training Decks">
+  <meta property="og:description" content="All twelve Week 2 live-training presentation decks, in one place.">
+  <meta property="og:type" content="website">
+
+  <!-- Inline SVG favicon (the CT mark) — no network dependency -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E5A86'/%3E%3Cpolygon points='43,0 46,0 24,64 21,64' fill='%232F95D4'/%3E%3Cpolygon points='46,0 64,0 64,64 24,64' fill='%230A4368'/%3E%3Ctext x='19' y='40' fill='%23fff' font-family='Georgia,serif' font-size='26' text-anchor='middle'%3ECT%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --brand:        #0E5A86;
+      --brand-dark:   #0A4368;
+      --brand-darker: #08334F;
+      --accent:       #2F95D4;
+      --accent-soft:  #56AEE0;
+      --ink:          #0F1B24;
+      --paper:        #F4F7F9;
+      --sidebar-w:    310px;
+      --topbar-h:     56px;
+      --radius:       10px;
+      --shadow:       0 1px 3px rgba(8,51,79,.12), 0 6px 24px rgba(8,51,79,.10);
+      --ease:         cubic-bezier(.4, 0, .2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+
+    /* ───────────────────────── Layout shell ───────────────────────── */
+    .app {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ───────────────────────── Sidebar / TOC ──────────────────────── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      min-width: 0;
+      border-right: 1px solid rgba(0,0,0,.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px 16px;
+      flex-shrink: 0;
+    }
+    .brand__mark {
+      width: 42px; height: 42px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,.3);
+    }
+    .brand__text { line-height: 1.2; min-width: 0; }
+    .brand__title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+    .brand__sub {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-top: 2px;
+    }
+
+    .toc {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 4px 10px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc__group-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.78);   /* ~5.2:1 over the gradient (AA); .55 was 3.4:1 */
+      padding: 16px 12px 8px;
+    }
+    .toc__group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,.16);
+    }
+
+    .toc__item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius);
+      color: #fff;
+      padding: 9px 11px;
+      cursor: pointer;
+      font: inherit;
+      transition: background .15s var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .toc__item + .toc__item { margin-top: 2px; }
+    .toc__item:hover { background: rgba(255,255,255,.10); }
+    .toc__item:focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 1px;
+    }
+    .toc__item[aria-current="page"] {
+      background: rgba(255,255,255,.16);
+      box-shadow: inset 3px 0 0 var(--accent-soft);
+    }
+
+    .toc__num {
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,.12);
+      color: var(--accent-soft);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .toc__item[aria-current="page"] .toc__num {
+      background: var(--accent);
+      color: #fff;
+    }
+    .toc__body { min-width: 0; flex: 1; }
+    .toc__title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .toc__meta {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,.82);   /* ~5.6:1 over the gradient (AA); .55 was 3.4:1 */
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    /* The active item lightens its own background, so brighten its meta to keep AA there too. */
+    .toc__item[aria-current="page"] .toc__meta { color: rgba(255,255,255,.95); }
+
+    .sidebar__foot {
+      flex-shrink: 0;
+      padding: 12px 18px 16px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      font-size: 11.5px;
+      color: rgba(255,255,255,.72);
+    }
+    .sidebar__foot a {
+      color: var(--accent-soft);
+      text-decoration: none;
+    }
+    .sidebar__foot a:hover { text-decoration: underline; }
+
+    /* ───────────────────────── Main / stage ───────────────────────── */
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--paper);
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      background: #fff;
+      border-bottom: 1px solid #E2E9EE;
+      box-shadow: 0 1px 2px rgba(8,51,79,.04);
+      z-index: 5;
+    }
+
+    .topbar__now { min-width: 0; flex: 1; line-height: 1.2; }
+    .topbar__now-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar__now-meta {
+      font-size: 11.5px;
+      color: #5C7180;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid #D5DEE4;
+      background: #fff;
+      color: var(--brand-dark);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .12s var(--ease), border-color .12s var(--ease), opacity .12s var(--ease);
+      text-decoration: none;
+    }
+    .btn:hover { background: #F0F5F8; border-color: #Bcccd6; }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .btn:disabled { opacity: .4; cursor: default; pointer-events: none; }
+    .btn--icon { width: 34px; padding: 0; }
+    .btn--primary {
+      background: var(--brand);          /* white on --brand = 7.4:1 (AA); --accent was only 3.3:1 */
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .btn--primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+
+    .topbar__nav { display: flex; align-items: center; gap: 6px; }
+    .topbar__counter {
+      font-size: 12px;
+      color: #5C7180;
+      font-variant-numeric: tabular-nums;
+      min-width: 38px;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Hamburger — only on narrow screens */
+    .hamburger { display: none; }
+
+    /* ───────────────────────── Stage / iframe ─────────────────────── */
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--brand);
+    }
+    .stage__frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--brand);
+    }
+
+    .stage__loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: var(--brand);
+      color: #fff;
+      transition: opacity .35s var(--ease), visibility .35s var(--ease);
+      z-index: 2;
+    }
+    .stage__loader[hidden] {
+      display: flex;            /* keep laid out so the fade can play */
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 34px; height: 34px;
+      border: 3px solid rgba(255,255,255,.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    .stage__loader-text {
+      font-size: 13px;
+      letter-spacing: .3px;
+      color: rgba(255,255,255,.85);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Scrim behind the mobile drawer */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,51,79,.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s var(--ease), visibility .25s var(--ease);
+      z-index: 18;
+    }
+
+    /* ───────────────────────── Responsive ─────────────────────────── */
+    @media (max-width: 880px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        top: 0; bottom: 0; left: 0;
+        width: min(86vw, var(--sidebar-w));
+        z-index: 20;
+        transform: translateX(-100%);
+        visibility: hidden;   /* keep the closed drawer out of the tab order + AT tree */
+        transition: transform .28s var(--ease), visibility .28s var(--ease);
+        box-shadow: 0 0 40px rgba(0,0,0,.35);
+      }
+      .app[data-drawer="open"] .sidebar { transform: translateX(0); visibility: visible; }
+      .app[data-drawer="open"] .scrim { opacity: 1; visibility: visible; }
+      .hamburger { display: inline-flex; }
+      .topbar__open-tab .btn__label { display: none; }   /* icon-only on small screens */
+      .topbar__open-tab.btn { width: 34px; padding: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .topbar__counter { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    /* Visually-hidden but screen-reader-available */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app" data-drawer="closed">
+
+    <!-- ───────────── Sidebar / Table of contents ───────────── -->
+    <aside class="sidebar" id="sidebar" aria-label="Lesson navigation">
+      <div class="brand">
+        <svg class="brand__mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" fill="#0E5A86"></rect>
+          <polygon points="43,0 46,0 24,64 21,64" fill="#2F95D4"></polygon>
+          <polygon points="46,0 64,0 64,64 24,64" fill="#0A4368"></polygon>
+          <text x="19" y="40" fill="#fff" font-family="Georgia,serif" font-size="26" text-anchor="middle">CT</text>
+        </svg>
+        <div class="brand__text">
+          <div class="brand__title">AI Fellows</div>
+          <div class="brand__sub">Live Training</div>
+        </div>
+      </div>
+
+      <nav class="toc" id="toc" aria-label="Presentations"><!-- built by JS --></nav>
+
+      <div class="sidebar__foot">
+        Colorado Thrives · Week&nbsp;2<br>
+        <a href="https://github.com/codepath/co-thrives-2026-06" target="_blank" rel="noopener">Course repository&nbsp;↗</a>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    <!-- ───────────── Main stage ───────────── -->
+    <main class="main">
+      <header class="topbar">
+        <button class="btn btn--icon hamburger" id="menuBtn" type="button"
+                aria-label="Toggle lesson menu" aria-controls="sidebar" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+
+        <div class="topbar__now">
+          <div class="topbar__now-title" id="nowTitle">Loading…</div>
+          <div class="topbar__now-meta" id="nowMeta"></div>
+        </div>
+
+        <div class="topbar__nav">
+          <button class="btn btn--icon" id="prevBtn" type="button" aria-label="Previous presentation" title="Previous">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="topbar__counter" id="counter" aria-hidden="true"></span>
+          <button class="btn btn--icon" id="nextBtn" type="button" aria-label="Next presentation" title="Next">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <a class="btn btn--primary topbar__open-tab" id="openTab" href="#" target="_blank" rel="noopener" title="Open this deck full-screen in a new tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+          <span class="btn__label">Full screen</span>
+        </a>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <div class="stage__loader" id="loader">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="stage__loader-text" id="loaderText">Loading presentation…</div>
+        </div>
+        <iframe class="stage__frame" id="frame" title="Presentation" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // ── Lesson data ──────────────────────────────────────────────────
+    // `file` is the real path relative to this page, so the shell works both
+    // from a full repo checkout and from the curated Pages deploy.
+    var LESSONS = [
+      { day: 1, num: "00", title: "Kickoff",                       slug: "00-kickoff",              file: "00-kickoff/Kickoff.html",                       duration: "10 min" },
+      { day: 1, num: "01", title: "Setup",                         slug: "01-setup",                file: "01-setup/Setup.html",                           duration: "30 min" },
+      { day: 1, num: "02", title: "Discovery → Build Opener", slug: "02-discovery-build-opener", file: "02-discovery-build-opener/Discovery to Build.html", duration: "45 min" },
+      { day: 1, num: "03", title: "Prototyping I — Design",    slug: "03-prototyping-i-design", file: "03-prototyping-i-design/Prototyping I.html",     duration: "45 min" },
+      { day: 1, num: "04", title: "Claude Code Hands-On",          slug: "04-claude-code-hands-on", file: "04-claude-code-hands-on/Claude Code.html",      duration: "60 min" },
+      { day: 1, num: "05", title: "MCP & Skills",                  slug: "05-mcp-skills",           file: "05-mcp-skills/MCP and Skills.html",             duration: "50 min" },
+      { day: 1, num: "06", title: "Prototyping II — Working Time", slug: "06-prototyping-ii",  file: "06-prototyping-ii/Day 1 Closeout.html",         duration: "2 hr" },
+      { day: 2, num: "07", title: "Training People on These Tools", slug: "07-training-people",     file: "07-training-people/Training People.html",       duration: "45 min" },
+      { day: 2, num: "08", title: "Building Evals",                slug: "08-building-evals",       file: "08-building-evals/Building Evals.html",         duration: "45 min" },
+      { day: 2, num: "09", title: "Optimization Best Practices",   slug: "09-optimization",         file: "09-optimization/Optimization.html",             duration: "45 min" },
+      { day: 2, num: "10", title: "Scaling Prototypes",            slug: "10-scaling-prototypes",   file: "10-scaling-prototypes/Scaling Prototypes.html", duration: "45 min" },
+      { day: 2, num: "11", title: "Presentations + Office Hours",  slug: "11-presentations",        file: "11-presentations/Day 2 Closeout.html",          duration: "3 hr" }
+    ];
+
+    var bySlug = {};
+    LESSONS.forEach(function (l, i) { l.index = i; bySlug[l.slug] = l; });
+
+    // ── Element refs ─────────────────────────────────────────────────
+    var app       = document.getElementById("app");
+    var tocEl      = document.getElementById("toc");
+    var frame      = document.getElementById("frame");
+    var loader     = document.getElementById("loader");
+    var loaderText = document.getElementById("loaderText");
+    var nowTitle   = document.getElementById("nowTitle");
+    var nowMeta    = document.getElementById("nowMeta");
+    var counter    = document.getElementById("counter");
+    var prevBtn    = document.getElementById("prevBtn");
+    var nextBtn    = document.getElementById("nextBtn");
+    var openTab    = document.getElementById("openTab");
+    var menuBtn    = document.getElementById("menuBtn");
+    var scrim      = document.getElementById("scrim");
+
+    var current = null;       // currently-shown lesson
+    var loadToken = 0;        // guards against stale load events when switching fast
+
+    // ── Build the table of contents ──────────────────────────────────
+    var tocButtons = {};
+    function buildToc() {
+      var lastDay = null;
+      LESSONS.forEach(function (l) {
+        if (l.day !== lastDay) {
+          lastDay = l.day;
+          var label = document.createElement("div");
+          label.className = "toc__group-label";
+          label.textContent = "Day " + l.day;
+          tocEl.appendChild(label);
+        }
+        var btn = document.createElement("button");
+        btn.className = "toc__item";
+        btn.type = "button";
+        btn.setAttribute("data-slug", l.slug);
+        btn.innerHTML =
+          '<span class="toc__num">' + l.num + '</span>' +
+          '<span class="toc__body">' +
+            '<span class="toc__title"></span>' +
+            '<span class="toc__meta">' + l.duration + '</span>' +
+          '</span>';
+        // textContent assignment avoids HTML-injection from titles (e.g. "&")
+        btn.querySelector(".toc__title").textContent = l.title;
+        btn.addEventListener("click", function () {
+          go(l.slug);
+          closeDrawer();
+        });
+        tocEl.appendChild(btn);
+        tocButtons[l.slug] = btn;
+      });
+    }
+
+    // ── Show a lesson ────────────────────────────────────────────────
+    function show(lesson) {
+      current = lesson;
+      var token = ++loadToken;
+
+      // Loader overlay until the iframe document loads.
+      loader.removeAttribute("hidden");
+      loaderText.textContent = "Loading " + lesson.title + "…";
+
+      // encodeURI keeps the "/" separators, encodes spaces in file names.
+      frame.src = encodeURI(lesson.file);
+      frame.setAttribute("title", lesson.title + " presentation");
+
+      // Top bar + document title + open-in-new-tab target.
+      nowTitle.textContent = lesson.title;
+      nowMeta.textContent = "Day " + lesson.day + "  ·  " + lesson.num + "  ·  " + lesson.duration;
+      openTab.href = encodeURI(lesson.file);
+      document.title = lesson.num + " · " + lesson.title + " — CT AI Fellows";
+      counter.textContent = (lesson.index + 1) + " / " + LESSONS.length;
+
+      // Active state in the TOC.
+      Object.keys(tocButtons).forEach(function (slug) {
+        var b = tocButtons[slug];
+        if (slug === lesson.slug) {
+          b.setAttribute("aria-current", "page");
+          b.scrollIntoView({ block: "nearest" });
+        } else {
+          b.removeAttribute("aria-current");
+        }
+      });
+
+      // Prev/Next enablement.
+      prevBtn.disabled = lesson.index === 0;
+      nextBtn.disabled = lesson.index === LESSONS.length - 1;
+
+      // Hide the loader once this iframe load resolves (ignore stale tokens).
+      // Belt-and-suspenders: an outright load failure fires onerror; a load that
+      // simply never completes (e.g. a transient fetch hiccup on Pages) is caught
+      // by the timeout. Either way the student gets an actionable message instead
+      // of a spinner that turns forever.
+      var failTimer = setTimeout(function () {
+        if (token !== loadToken) return;
+        loaderText.textContent = "Still loading “" + lesson.title +
+          "”… if it doesn't appear, try the “Full screen” button or reload the page.";
+      }, 12000);
+      frame.onload = function () {
+        if (token !== loadToken) return;
+        clearTimeout(failTimer);
+        loader.setAttribute("hidden", "");
+      };
+      frame.onerror = function () {
+        if (token !== loadToken) return;
+        clearTimeout(failTimer);
+        loader.removeAttribute("hidden");
+        loaderText.textContent = "Couldn't load “" + lesson.title +
+          "”. Try the “Full screen” button, or reload the page.";
+      };
+    }
+
+    // ── Navigation ───────────────────────────────────────────────────
+    function go(slug, opts) {
+      var lesson = bySlug[slug];
+      if (!lesson) return;
+      if (current && current.slug === slug && !(opts && opts.force)) return;
+      // Reflect in the URL hash (shareable, supports back/forward).
+      if (!opts || !opts.fromHash) {
+        if (("#" + slug) !== location.hash) location.hash = slug;
+      }
+      show(lesson);
+    }
+
+    function step(delta) {
+      if (!current) return;
+      var next = LESSONS[current.index + delta];
+      if (next) go(next.slug);
+    }
+
+    // ── Mobile drawer ────────────────────────────────────────────────
+    function openDrawer() {
+      app.setAttribute("data-drawer", "open");
+      menuBtn.setAttribute("aria-expanded", "true");
+    }
+    function closeDrawer() {
+      app.setAttribute("data-drawer", "closed");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+    function toggleDrawer() {
+      if (app.getAttribute("data-drawer") === "open") closeDrawer(); else openDrawer();
+    }
+
+    // ── Wire up events ───────────────────────────────────────────────
+    prevBtn.addEventListener("click", function () { step(-1); });
+    nextBtn.addEventListener("click", function () { step(1); });
+    menuBtn.addEventListener("click", toggleDrawer);
+    scrim.addEventListener("click", closeDrawer);
+
+    document.addEventListener("keydown", function (e) {
+      // Don't hijack typing or modified shortcuts; arrow keys belong to the deck.
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    function slugFromHash() {
+      return decodeURIComponent((location.hash || "").replace(/^#\/?/, "")).trim();
+    }
+    window.addEventListener("hashchange", function () {
+      var slug = slugFromHash();
+      if (bySlug[slug]) go(slug, { fromHash: true });
+    });
+
+    // ── Boot ─────────────────────────────────────────────────────────
+    buildToc();
+    var startSlug = slugFromHash();
+    if (!bySlug[startSlug]) startSlug = LESSONS[0].slug;
+    go(startSlug, { fromHash: true, force: true });
+  })();
+  </script>
+</body>
+</html>

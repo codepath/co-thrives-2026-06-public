@@ -1,0 +1,4 @@
+/* Intentional empty stub. Six exported decks request a sibling styles.css and
+   _ds_bundle.js that were not inlined into the bundle. The deck renders fully
+   without them; this empty file just turns a 404 into a harmless 200 so the
+   deck's built-in error overlay never appears and cover the slide controls. */
